@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{site.title}">RikkeiMall Global Experience</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f7f3ea;
+            --card: #fffdf8;
+            --text: #1f2937;
+            --muted: #5f6b7a;
+            --primary: #0f766e;
+            --accent: #eab308;
+            --border: #e7dcc8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(234, 179, 8, 0.18), transparent 25%),
+                linear-gradient(135deg, #f8f4eb 0%, #eef7f3 100%);
+            color: var(--text);
+        }
+
+        .shell {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 22px;
+            background: rgba(255, 253, 248, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+        }
+
+        .menu,
+        .langs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .menu a,
+        .langs a,
+        .action {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .langs a {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #ffffff;
+        }
+
+        .langs a:hover,
+        .action:hover {
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            margin-top: 24px;
+            padding: 48px 32px;
+            background: linear-gradient(145deg, rgba(15, 118, 110, 0.92), rgba(21, 94, 117, 0.92));
+            color: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(15, 118, 110, 0.18);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(34px, 5vw, 54px);
+        }
+
+        .hero p {
+            max-width: 700px;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        .locale-line {
+            margin-top: 18px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 18px;
+            border-radius: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .action-primary {
+            background: var(--accent);
+            color: #1a1a1a;
+            box-shadow: 0 8px 18px rgba(234, 179, 8, 0.28);
+        }
+
+        .action-secondary {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .card {
+            padding: 22px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(31, 41, 55, 0.06);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        footer {
+            margin: 24px 0 12px;
+            padding: 18px 4px 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero {
+                padding: 32px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="shell">
+    <header class="topbar">
+        <div class="brand" th:text="#{brand.name}">RikkeiMall</div>
+        <nav class="menu">
+            <a href="#" th:text="#{menu.home}">Home</a>
+            <a href="#" th:text="#{menu.cart}">Cart</a>
+            <a href="#" th:text="#{menu.promotion}">Promotions</a>
+            <a href="#" th:text="#{menu.login}">Login</a>
+            <a href="#" th:text="#{menu.support}">Support</a>
+        </nav>
+        <div class="langs">
+            <a th:href="@{/(lang='en')}" th:text="#{lang.en}">English</a>
+            <a th:href="@{/(lang='ja')}" th:text="#{lang.ja}">Japanese</a>
+            <a th:href="@{/(lang='ko')}" th:text="#{lang.ko}">Korean</a>
+        </div>
+    </header>
+
+    <main class="hero">
+        <span class="badge" th:text="#{hero.badge}">Global shopping demo</span>
+        <h1 th:text="#{greeting}">Hello</h1>
+        <p th:text="#{hero.description}">
+            All text on this page changes immediately when the customer switches language.
+        </p>
+        <p class="locale-line">
+            <span th:text="#{label.currentLocale}">Current locale</span>:
+            <strong th:text="${#locale.language}">en</strong>
+        </p>
+        <div class="actions">
+            <a class="action action-primary" href="#" th:text="#{hero.primary}">Open cart</a>
+            <a class="action action-secondary" href="#" th:text="#{hero.secondary}">See promotions</a>
+        </div>
+    </main>
+
+    <section class="grid">
+        <article class="card">
+            <h2 th:text="#{menu.cart}">Cart</h2>
+            <p th:text="#{card.cart.desc}">Review selected products and finish checkout quickly.</p>
+        </article>
+        <article class="card">
+            <h2 th:text="#{menu.promotion}">Promotions</h2>
+            <p th:text="#{card.promotion.desc}">See special offers prepared for each market.</p>
+        </article>
+        <article class="card">
+            <h2 th:text="#{menu.support}">Support</h2>
+            <p th:text="#{card.support.desc}">One page is enough when content is resolved from Resource Bundle.</p>
+        </article>
+    </section>
+
+    <footer>
+        <p th:text="#{footer.remember}">
+            The selected language is stored in a cookie, so the site remembers returning users.
+        </p>
+        <p th:text="#{footer.fallback}">
+            If the URL contains an unsupported code like ?lang=ar, Spring falls back to this English bundle instead
+            of crashing.
+        </p>
+    </footer>
+</div>
+</body>
+</html>
